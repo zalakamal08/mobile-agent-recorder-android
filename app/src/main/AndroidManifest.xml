@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Writing the .jsonl recording to app-private external storage needs no
+         runtime permission on any API level. logcat is the primary channel. -->
+
+    <application
+        android:allowBackup="false"
+        android:label="MAREC Recorder"
+        android:icon="@android:drawable/ic_menu_compass">
+
+        <!-- The capture engine. Enabled over ADB:
+             adb shell settings put secure enabled_accessibility_services \
+                 com.iappsecure.marec/com.iappsecure.marec.RecorderService
+             adb shell settings put secure accessibility_enabled 1 -->
+        <service
+            android:name=".RecorderService"
+            android:exported="true"
+            android:label="MAREC Recorder"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_config" />
+        </service>
+
+        <!-- Control channel. Toggle recording over ADB:
+             adb shell am broadcast -a com.iappsecure.marec.RECORD_START
+             adb shell am broadcast -a com.iappsecure.marec.RECORD_STOP -->
+        <receiver
+            android:name=".ControlReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.iappsecure.marec.RECORD_START" />
+                <action android:name="com.iappsecure.marec.RECORD_STOP" />
+                <action android:name="com.iappsecure.marec.RECORD_MARK" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

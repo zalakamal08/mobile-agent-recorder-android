@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Capture configuration for the recorder service.
+
+  - accessibilityEventTypes: only the event types we turn into recorded steps.
+  - flagReportViewIds: required so getViewIdResourceName() is populated
+      (this is the resource_id the replay engine matches on).
+  - flagRequestFilterKeyEvents + canRequestFilterKeyEvents: lets onKeyEvent()
+      observe hardware BACK / ENTER for press_key steps (we never consume them).
+  - flagRetrieveInteractiveWindows + canRetrieveWindowContent: lets us read the
+      source node's text/desc/bounds and walk one level up for parent context.
+  - notificationTimeout=0: deliver events immediately (no batching).
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeViewClicked|typeViewLongClicked|typeViewTextChanged|typeViewScrolled|typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault|flagReportViewIds|flagRequestFilterKeyEvents|flagRetrieveInteractiveWindows|flagIncludeNotImportantViews"
+    android:canRequestFilterKeyEvents="true"
+    android:canRetrieveWindowContent="true"
+    android:notificationTimeout="0" />

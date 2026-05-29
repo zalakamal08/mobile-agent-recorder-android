@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MAREC Recorder</string>
+    <string name="accessibility_description">Records taps, text, scrolls and key presses as a replayable step list for the mobile-agent.</string>
+</resources>
